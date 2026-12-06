@@ -1,0 +1,1 @@
+Fontes: MetaTrader 5 Help, Strategy Optimization e Strategy Testing (campo Forward): https://www.metatrader5.com/en/terminal/help/algotrading/strategy_optimization e https://www.metatrader5.com/en/terminal/help/algotrading/testing | Bailey, Borwein, López de Prado e Zhu (2014), "Pseudo-Mathematics and Financial Charlatanism": https://scholarworks.wmich.edu/math_pubs/40/

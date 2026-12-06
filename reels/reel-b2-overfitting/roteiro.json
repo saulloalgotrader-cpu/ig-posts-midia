@@ -1,0 +1,11 @@
+{
+ "titulo": "Backtest perfeito e robô fraco: overfitting",
+ "linhas": [
+  "Seu robô tem um backtest perfeito, mas decepciona na conta real? Pode ser overfitting.",
+  "Overfitting é o robô decorar o passado, em vez de aprender um padrão que se repete.",
+  "Quanto mais combinações você testa, maior a chance de a melhor ser só sorte.",
+  "No MetaTrader 5, o campo Forward otimiza numa parte do histórico e testa a mais recente, que o robô nunca viu.",
+  "Se o resultado cair muito no forward, desconfie. E ajustar olhando o forward estraga o teste.",
+  "Salva este post para consultar depois, e comenta ROBÔ para falar sobre o seu projeto."
+ ]
+}
