@@ -7,11 +7,14 @@ L = [
  "Pronto. Agora a sua lógica roda uma vez por candle.",
  "Salva esse post para consultar depois, e comenta ROBÔ para falar sobre o seu projeto.",
 ]
-# Voz neural Piper pt_BR-faber-medium (baixar com: python -m piper.download_voices pt_BR-faber-medium)
-MODEL=os.environ.get("PIPER_MODEL","pt_BR-faber-medium.onnx")
+# Voz neural gratuita Microsoft Edge (pip install edge-tts). Vozes pt-BR: AntonioNeural, FranciscaNeural, ThalitaMultilingualNeural
+VOZ=os.environ.get("VOZ","pt-BR-AntonioNeural")
+FF=os.environ.get("FFMPEG","ffmpeg")
 durs=[]
 for i,t in enumerate(L):
-    subprocess.run([sys.executable,"-m","piper","-m",MODEL,"-f",f"l{i}.wav","--",t],check=True)
+    subprocess.run([sys.executable,"-m","edge_tts","--voice",VOZ,"--rate=+6%","--text",t,"--write-media",f"l{i}.mp3"],check=True)
+    subprocess.run([FF,"-y","-loglevel","error","-i",f"l{i}.mp3","-ar","44100","-ac","1","-af","loudnorm=I=-16:TP=-1.5","-c:a","pcm_s16le",f"l{i}.wav"],check=True)
+    os.remove(f"l{i}.mp3")
     w=wave.open(f"l{i}.wav"); durs.append(w.getnframes()/w.getframerate())
 json.dump({"lines":L,"durs":durs},open("voz.json","w"),ensure_ascii=False)
 print(durs, sum(durs))
