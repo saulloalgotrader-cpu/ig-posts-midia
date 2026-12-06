@@ -7,12 +7,16 @@ L = [
  "Pronto. Agora a sua lógica roda uma vez por candle.",
  "Salva esse post para consultar depois, e comenta ROBÔ para falar sobre o seu projeto.",
 ]
-# Voz neural gratuita Microsoft Edge (pip install edge-tts). Vozes pt-BR: AntonioNeural, FranciscaNeural, ThalitaMultilingualNeural
-VOZ=os.environ.get("VOZ","pt-BR-AntonioNeural")
+# Voz ElevenLabs (eleven_multilingual_v2), voz Brian. A chave vem da variavel ELEVENLABS_API_KEY (nunca no repo).
+import urllib.request
+K=os.environ["ELEVENLABS_API_KEY"]; VID=os.environ.get("VOZ_ID","nPczCjzI2devNBz1zQrb")
 FF=os.environ.get("FFMPEG","ffmpeg")
 durs=[]
 for i,t in enumerate(L):
-    subprocess.run([sys.executable,"-m","edge_tts","--voice",VOZ,"--rate=+6%","--text",t,"--write-media",f"l{i}.mp3"],check=True)
+    r=urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{VID}?output_format=mp3_44100_128",
+      data=json.dumps({"text":t,"model_id":"eleven_multilingual_v2","voice_settings":{"stability":0.5,"similarity_boost":0.75,"style":0.2}},ensure_ascii=False).encode("utf8"),
+      headers={"xi-api-key":K,"Content-Type":"application/json; charset=utf-8"})
+    open(f"l{i}.mp3","wb").write(urllib.request.urlopen(r).read())
     subprocess.run([FF,"-y","-loglevel","error","-i",f"l{i}.mp3","-ar","44100","-ac","1","-af","loudnorm=I=-16:TP=-1.5","-c:a","pcm_s16le",f"l{i}.wav"],check=True)
     os.remove(f"l{i}.mp3")
     w=wave.open(f"l{i}.wav"); durs.append(w.getnframes()/w.getframerate())

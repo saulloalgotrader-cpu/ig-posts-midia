@@ -13,27 +13,28 @@ for d in D: starts.append(t); t+=d+PAD
 TOTAL=t+0.5
 # audio concat
 sr=44100
-import sfx
+import sfx  # (so a funcao mix e usada)
 out=np.zeros(int(TOTAL*sr)+sr,dtype=np.int16)
 for i in range(len(L)):
     w=wave.open(f"l{i}.wav"); fr=w.getframerate(); a=np.frombuffer(w.readframes(w.getnframes()),dtype=np.int16)
     if fr!=sr:
         a=np.interp(np.arange(0,len(a),fr/sr),np.arange(len(a)),a).astype(np.int16)
     s=int(starts[i]*sr); out[s:s+len(a)]=a
-# efeitos sonoros sincronizados com as cenas
+# efeitos sonoros reais (ElevenLabs, pasta sfx/), poucos e discretos
+def ld(n):
+    w=wave.open(f"sfx/{n}.wav"); return np.frombuffer(w.readframes(w.getnframes()),dtype=np.int16).astype(np.float64)/32768
+WH,KY,TK,CH,IM,SU=[ld(n) for n in ("whoosh","keys","tick","chime","impact","success")]
 ev=[]
-for i in range(6): ev.append((starts[i]-0.25,sfx.whoosh(),0.55))
-for k in range(17): ev.append((starts[0]+k*3.5/17,sfx.blip(),0.10))            # candles surgindo
-ev.append((starts[0]+0.3,sfx.pop(),0.25))
-for k in range(0,57,2): ev.append((starts[1]+k*6/57,sfx.click(),0.35))        # contador de execucoes
-for i in range(5): ev.append((starts[2]+i/2.2,sfx.chime(),0.22))              # caixas de horario
-for k in range(28): ev.append((starts[3]+k*2.5/28,sfx.click(),0.30))          # digitacao do codigo
-for q in (0.1,0.4,0.7): ev.append((starts[3]+q*D[3],sfx.sel(),0.30))          # destaque de linha
-ev.append((starts[4]+0.15,sfx.thump(),0.55)); ev.append((starts[4]+0.3,sfx.ding(),0.35))
-ev.append((starts[5]+0.4,sfx.pop(),0.3)); ev.append((starts[5]+1.2,sfx.ding(),0.30))
+for i in range(1,6): ev.append((starts[i]-0.2,WH,0.30))
+for k in range(10): ev.append((starts[1]+0.6+k*0.55,TK,0.22))                  # contador de execucoes
+for i in range(5): ev.append((starts[2]+i/2.2,TK,0.20))                        # caixas de horario
+for k in range(12): ev.append((starts[3]+0.2+k*0.2,KY,0.28))                   # digitacao do codigo
+for q in (0.4,0.7): ev.append((starts[3]+q*D[3],CH,0.35))                      # destaque de linha
+ev.append((starts[4]+0.1,IM,0.45))
+ev.append((starts[5]+0.9,SU,0.30))
 fx=sfx.mix(ev,TOTAL)[:len(out)]
 mixed=out.astype(np.float64)+fx*32767*0.5
-mixed=np.clip(mixed*0.7,-32767,32767).astype(np.int16)
+mixed=np.clip(mixed*0.85,-32767,32767).astype(np.int16)
 wf=wave.open("voz_full.wav","wb");wf.setnchannels(1);wf.setsampwidth(2);wf.setframerate(sr);wf.writeframes(mixed.tobytes());wf.close()
 
 def bg():
