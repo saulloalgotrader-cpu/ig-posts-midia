@@ -2,6 +2,8 @@
 
 Repositório das artes aprovadas (uma pasta por post) **e do renderizador que gera posts, carrosséis, stories e reels na identidade da marca** (azul-meia-noite + dourado, Sora + JetBrains Mono).
 
+Guias completos (cópia): [`docs/instagram/GUIA_VISUAL_POSTS_REELS.md`](./docs/instagram/GUIA_VISUAL_POSTS_REELS.md) e [`docs/BRAND_IDENTITY.md`](./docs/BRAND_IDENTITY.md). Instrução para as rotinas: [`ROTINAS.md`](./ROTINAS.md).
+
 Regras de marca: [`brand.json`](./brand.json) (cópia legível por máquina do guia `docs/instagram/GUIA_VISUAL_POSTS_REELS.md` e de `docs/BRAND_IDENTITY.md`, repositório `site-saullo-algotrader`). Se o guia mudar lá, atualize `brand.json` aqui.
 
 ## Como gerar uma peça
