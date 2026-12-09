@@ -1,5 +1,6 @@
 """Layouts de slide (feed 1080×1350), story/reel (1080×1920) e legendas queimadas. Tudo vem de brand.json."""
 import json
+import random
 from pathlib import Path
 
 from .brand import LayoutError, brand, color
@@ -65,13 +66,16 @@ def _chrome_feed(cv, spec, idx, total, footer):
 
 
 def _label(cv, slide, y):
+    """Rótulo dourado em caixa alta + filete dourado (assinatura da marca)."""
     if slide.get("label"):
-        return cv.caps(slide["label"], MX, y, 32, 600, color("accent"))
+        yy = cv.caps(slide["label"], MX, y, 32, 600, color("accent"))
+        cv.hairline(MX, yy + 2, CW)
+        return yy + 12
     return y
 
 
-def _card(cv, y, h, border=None):
-    cv.rrect([MX, y, W - MX, y + h], fill=color("card"), outline=border or color("border"), width=brand()["card"]["border"], radius=brand()["card"]["radius"])
+def _card(cv, y, h, border=None, brackets=False):
+    cv.card([MX, y, W - MX, y + h], border=border, brackets=brackets, radius=brand()["card"]["radius"])
 
 
 def _number_block(cv, flow, spec, value, label, tone, fmt="feed", max_h=None):
@@ -91,7 +95,7 @@ def _number_block(cv, flow, spec, value, label, tone, fmt="feed", max_h=None):
         h = pad + size * 1.0 + 20 + len(lab_lines) * 32 * 1.35 + pad
     y0 = flow.y
     flow.add(h)
-    _card(cv, y0, h)
+    _card(cv, y0, h, brackets=True)
     cv.draw_lines([[(value, None, "mono")]], MX + 48, y0 + pad - 4, size, 500, _tone(tone), lh=1.0, mono_weight=500)
     if lab_lines:
         cv.draw_lines(lab_lines, MX + 48, y0 + pad + size + 20, 32, 500, color("muted"), lh=1.35)
@@ -281,7 +285,76 @@ def _feed_cta(cv, spec, slide, flow):
         cv.d.text(((MX + bw / 2) * 2, (y0 + bh / 2) * 2), slide["button"], font=f, fill=color("background"), anchor="mm")
 
 
-FEED_LAYOUTS = {"cover": _feed_cover, "content": _feed_content, "number": _feed_number, "table": _feed_table, "cta": _feed_cta}
+def _series(spec):
+    if isinstance(spec, list):
+        return [float(v) for v in spec]
+    rnd = random.Random(spec.get("seed", 7))
+    v, out = float(spec.get("start", 0)), []
+    for _ in range(spec.get("n", 120)):
+        v += spec.get("drift", 1.0) + rnd.gauss(0, spec.get("vol", 4.0))
+        out.append(v)
+    return out
+
+
+def _br(v, dec=0):
+    return f"{v:,.{dec}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def _feed_chart(cv, spec, slide, flow):
+    """Curva de capital (ou qualquer série): linha dourada, área em degradê, grade, eixos em JetBrains Mono."""
+    flow.y = _label(cv, slide, 160) + 20
+    if slide.get("title"):
+        size, lines = fit(slide["title"], "feed", "slide_title", CW, 3, 700)
+        y0 = flow.y
+        flow.add(len(lines) * size * 1.1 + 26)
+        cv.draw_lines(lines, MX, y0, size, 700, color("text"), lh=1.1)
+    body_h = 0
+    if slide.get("body"):
+        bsize, blines = fit(slide["body"], "feed", "body", CW, 3, 400)
+        body_h = len(blines) * bsize * 1.45 + 28
+    ch = slide["chart"]
+    series = _series(ch["series"])
+    h = min(560, flow.limit - flow.y - body_h)
+    if h < 360:
+        raise LayoutError("Sobrou menos de 360px para o gráfico; reduza título/texto.")
+    y0 = flow.y
+    _card(cv, y0, h, brackets=True)
+    if ch.get("caption"):
+        cv.draw_lines([[(ch["caption"], None, "text")]], MX + 36, y0 + 28, 30, 500, color("muted"), lh=1.2)
+    px0, px1 = MX + 150, W - MX - 56
+    py0, py1 = y0 + 96, y0 + h - 84
+    lo, hi = min(series), max(series)
+    pad = (hi - lo) * 0.08
+    lo, hi = lo - pad, hi + pad
+    for i in range(5):  # grade horizontal + rótulos do eixo Y (mono)
+        yy = py0 + (py1 - py0) * i / 4
+        cv.line([(px0, yy), (px1, yy)], color("border") + (150,), 1.5)
+        val = hi - (hi - lo) * i / 4
+        txt = _br(val)
+        cv.draw_lines([[(txt, None, "mono")]], MX + 28, yy - 17, 28, 500, color("muted"), lh=1.0, align="right", width=px0 - MX - 44)
+    lx, ly = cv.area_chart((px0, py0, px1, py1), series, ymin=lo, ymax=hi)
+    xl = ch.get("x_labels")
+    if xl:
+        cv.draw_lines([[(xl[0], None, "mono")]], px0, y0 + h - 64, 28, 500, color("muted"), lh=1.0)
+        cv.draw_lines([[(xl[-1], None, "mono")]], px1 - 220, y0 + h - 64, 28, 500, color("muted"), lh=1.0, align="right", width=220)
+    if ch.get("end_label"):
+        if ch["end_label"] == "auto":  # resultado = último − primeiro ponto, em R$
+            delta = series[-1] - series[0]
+            ch = {**ch, "end_label": f"{'+' if delta >= 0 else '-'}R$ {_br(abs(delta))}"}
+        tw = cv.text_width(ch["end_label"], "mono", 500, 38) + 40
+        bx1 = min(px1 + 40, lx + 30)
+        by1 = max(py0 + 10, ly - 36)
+        cv.rrect([bx1 - tw, by1 - 58, bx1, by1], fill=color("background"), outline=color("accent"), width=2, radius=14)
+        cv.draw_lines([[(ch["end_label"], "gain" if ch.get("end_tone") == "gain" else None, "mono")]], bx1 - tw + 20, by1 - 49, 38, 500, color("accent"), lh=1.0)
+    flow.y = y0 + h
+    if slide.get("body"):
+        flow.add(28)
+        y1 = flow.y
+        flow.add(len(blines) * bsize * 1.45 - 28 + 28)
+        cv.draw_lines(blines, MX, y1, bsize, 400, color("text"), lh=1.45)
+
+
+FEED_LAYOUTS = {"chart": _feed_chart, "cover": _feed_cover, "content": _feed_content, "number": _feed_number, "table": _feed_table, "cta": _feed_cta}
 
 
 def render_feed_slide(spec, slide, idx, total, base_dir):

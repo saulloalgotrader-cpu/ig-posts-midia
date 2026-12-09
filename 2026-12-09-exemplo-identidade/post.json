@@ -1,0 +1,119 @@
+{
+  "formato": "feed",
+  "handle": "@saullo_algotrader",
+  "risk_notice": "Conteúdo educativo, não é recomendação de investimento. Resultados passados não garantem resultados futuros.",
+  "slides": [
+    {
+      "layout": "cover",
+      "label": "Backtest · Algotrading",
+      "headline": "Seu backtest é **bonito**. Mas ele é honesto?",
+      "subtitle": "Uma curva de capital que só sobe pode esconder o risco que importa.",
+      "cta": "Deslize e compare",
+      "source": "Todos os números deste post são DADOS ILUSTRATIVOS (série simulada, não é ativo real)."
+    },
+    {
+      "layout": "chart",
+      "label": "Curva de capital",
+      "title": "Esta curva parece perfeita",
+      "chart": {
+        "series": {
+          "seed": 7,
+          "n": 120,
+          "start": 20000,
+          "drift": 95,
+          "vol": 420
+        },
+        "caption": "Capital da conta (R$) · exemplo ilustrativo",
+        "x_labels": [
+          "Jan/25",
+          "Nov/25"
+        ],
+        "end_label": "auto",
+        "end_tone": "gain"
+      },
+      "body": "Onze meses de resultado simulado, sem olhar o risco.",
+      "source": "Dados ilustrativos: série simulada."
+    },
+    {
+      "layout": "number",
+      "label": "O que a curva esconde",
+      "title": "Mesmo teste, outra pergunta",
+      "number": "-10,5%",
+      "tone": "loss",
+      "number_label": "Drawdown máximo: queda do pico ao fundo da curva",
+      "body": "Antes do lucro final, a conta passou por uma queda que você precisa conseguir suportar.",
+      "source": "Dados ilustrativos: calculado sobre a mesma série simulada."
+    },
+    {
+      "layout": "content",
+      "label": "Três perguntas para o backtest",
+      "title": "Pergunte antes",
+      "cards": [
+        {
+          "label": "Fora da amostra",
+          "text": "O robô foi testado num período que não usou para otimizar?"
+        },
+        {
+          "label": "Custos",
+          "text": "O resultado já desconta corretagem, slippage e swap?"
+        },
+        {
+          "label": "Quantidade",
+          "text": "Há operações suficientes para o resultado não ser sorte?"
+        }
+      ]
+    },
+    {
+      "layout": "table",
+      "label": "Comparativo",
+      "title": "O mesmo robô, com e sem custos",
+      "columns": [
+        "Métrica",
+        "Sem custos",
+        "Com custos"
+      ],
+      "widths": [
+        0.34,
+        0.33,
+        0.33
+      ],
+      "color_signs": true,
+      "rows": [
+        [
+          "Resultado",
+          "+R$ 9.695",
+          "+R$ 6.120"
+        ],
+        [
+          "Fator de lucro",
+          "1,48",
+          "1,27"
+        ],
+        [
+          "Drawdown",
+          "-10,5%",
+          "-12,3%"
+        ]
+      ],
+      "source": "Dados ilustrativos de backtest; valores simulados."
+    },
+    {
+      "layout": "content",
+      "label": "Checklist de bolso",
+      "title": "Leia o backtest assim",
+      "items": [
+        "Olhe o drawdown antes do lucro",
+        "Separe otimização e teste",
+        "Desconte todos os custos",
+        "Desconfie de curva sem tombo"
+      ]
+    },
+    {
+      "layout": "cta",
+      "label": "Para guardar",
+      "headline": "Salve este post e **teste com critério**",
+      "body": "Siga para mais conteúdo de algotrading e backtest. Dúvida? Comente.",
+      "button": "Salvar e seguir"
+    }
+  ]
+}

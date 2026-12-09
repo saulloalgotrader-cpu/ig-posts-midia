@@ -9,6 +9,7 @@ from .brand import FONT_FILES, LayoutError, brand
 # Marcação: **dourado**, [g]ganho[/g], [r]perda[/r]. Palavra com dígito vai em JetBrains Mono.
 _TAG = re.compile(r"(\*\*|\[g\]|\[/g\]|\[r\]|\[/r\])")
 _HAS_DIGIT = re.compile(r"\d")
+GLUE = "\x00"  # prefixo: pedaço colado à palavra anterior (pontuação final fica em Sora, o número em JetBrains Mono)
 
 
 @lru_cache(maxsize=256)
@@ -47,7 +48,11 @@ def parse(text: str) -> list:
             for i, line in enumerate(part.split("\n")):
                 if i:
                     spans.append(("\n", None))
-                spans.extend((w, style) for w in line.split(" ") if w)
+                words = [w for w in line.split(" ") if w]
+                # pontuação colada logo após uma marcação (ex.: "**bonito**.") fica junto da palavra anterior
+                if words and i == 0 and not line.startswith(" ") and spans and spans[-1][0] != "\n" and words[0][0] in "?!.,;:)":
+                    words[0] = GLUE + words[0]
+                spans.extend((w, style) for w in words)
     return spans
 
 
@@ -66,7 +71,6 @@ def _kind(word: str, force: str | None) -> str:
 
 
 _TRAIL = re.compile(r"^(.*?\d%?)([?!.,;:)\]\u201d\u2019]+)$")
-GLUE = "\x00"  # prefixo: pedaço colado à palavra anterior (pontuação final fica em Sora, o número em JetBrains Mono)
 
 
 def split_word(w: str, force):
@@ -98,8 +102,9 @@ def layout_lines(text: str, weight: int, size: float, width: float, force: str |
             continue
         parts = split_word(w, force)
         ww = sum(measure(k, mono_weight if k == "mono" else weight, size, t.lstrip(GLUE)) for t, k in parts)
-        extra = ww if not cur else sp + ww
-        if cur and cur_w + extra > width:
+        glued = w.startswith(GLUE)
+        extra = ww if (not cur or glued) else sp + ww
+        if cur and not glued and cur_w + extra > width:
             lines.append(cur); cur, cur_w = [], 0.0
             extra = ww
         for t, k in parts:

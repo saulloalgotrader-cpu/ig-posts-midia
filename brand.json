@@ -42,6 +42,7 @@
     "background": "#0B1426",
     "surface": "#0F1B31",
     "card": "#14233D",
+    "elevated": "#1B2E4D",
     "border": "#263A5C",
     "text": "#F4F1EA",
     "textMuted": "#8A97AB",
@@ -241,6 +242,27 @@
     ],
     "clear_space": 0.2,
     "position": "bottom-left"
+  },
+  "signature": {
+    "background": "vertical gradient surface->background + gold glow 13% top-right + grid",
+    "candles_alpha_max": 0.28,
+    "hairline": [
+      96,
+      4
+    ],
+    "card": "gradient elevated->card, 2px border, top highlight",
+    "brackets": {
+      "size": 30,
+      "width": 4,
+      "per_slide": 1
+    },
+    "chart": {
+      "line": "#C9A55C",
+      "line_px": 6,
+      "area_alpha": 0.3,
+      "axis_font": "JetBrains Mono"
+    },
+    "max_per_slide": 3
   },
   "limits": {
     "headline_lines": 3,

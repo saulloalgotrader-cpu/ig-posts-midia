@@ -50,8 +50,10 @@ def test_models_render_with_correct_size_and_brand_colors(name, tmp_path):
         want = (1080, 1350) if name == "_modelo" else (1080, 1920)
         assert im.size == want, f
         a = np.array(im.convert("RGB")).astype(int)
-        # fundo azul-meia-noite nos cantos
-        assert tuple(a[2, 2]) == color("background") and tuple(a[-3, -3]) == color("background")
+        # degradê azul: topo ≈ superfície (#0F1B31), base ≈ fundo (#0B1426); o brilho dourado fica só no canto superior direito
+        def near(px, ref, tol=16):
+            return max(abs(int(px[i]) - ref[i]) for i in range(3)) <= tol
+        assert near(a[2, 2], color("surface")) and near(a[-3, 2], color("background"))
         # nenhum verde neon (#00FF88) nem preto puro em área relevante
         neon = (a[..., 1] > 200) & (a[..., 0] < 90) & (a[..., 2] < 190)
         assert neon.sum() == 0, f"verde neon em {f}"
@@ -98,3 +100,23 @@ def test_reel_caption_inside_safe_zone(tmp_path):
     ys = np.where(alpha.any(axis=1))[0]
     assert ys.max() < 1920 - brand()["safe_zone"]["reel"]["bottom"]
     assert ys.min() > brand()["safe_zone"]["reel"]["top"]
+
+
+def test_example_post_and_chart_layout_render(tmp_path):
+    d = _copy("2026-12-09-exemplo-identidade", tmp_path)
+    files = render_post(d)
+    assert len(files) == 7 and all(Image.open(f).size == (1080, 1350) for f in files)
+
+
+def test_punctuation_after_emphasis_is_glued():
+    lines = layout_lines("Seu backtest é **bonito**. Mas ele?", 700, 80, 900)
+    flat = [w for ln in lines for w, _, _ in ln]
+    assert "\x00." in flat  # ponto colado em "bonito", sem espaço antes
+
+
+def test_brand_board_renders(tmp_path):
+    from render.board import render_board
+
+    out = tmp_path / "board.png"
+    render_board(out)
+    assert Image.open(out).size == (1920, 1080)
