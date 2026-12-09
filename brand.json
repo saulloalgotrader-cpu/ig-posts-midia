@@ -1,0 +1,262 @@
+{
+  "guide_version": "2026-12-09",
+  "canvas": {
+    "feed": [
+      1080,
+      1350
+    ],
+    "story": [
+      1080,
+      1920
+    ],
+    "reel": [
+      1080,
+      1920
+    ],
+    "youtube_thumb": [
+      1280,
+      720
+    ],
+    "og": [
+      1200,
+      630
+    ]
+  },
+  "safe_zone": {
+    "margin_x": 64,
+    "feed_margin_y": 72,
+    "story": {
+      "top": 250,
+      "bottom": 250
+    },
+    "reel": {
+      "top": 250,
+      "bottom": 400
+    },
+    "reel_cover_center": [
+      1080,
+      1350
+    ]
+  },
+  "colors": {
+    "background": "#0B1426",
+    "surface": "#0F1B31",
+    "card": "#14233D",
+    "border": "#263A5C",
+    "text": "#F4F1EA",
+    "textMuted": "#8A97AB",
+    "accent": "#C9A55C",
+    "accentDeep": "#A8863F",
+    "gain": "#3FB68B",
+    "loss": "#E96565"
+  },
+  "fonts": {
+    "text": "Sora",
+    "numbers": "JetBrains Mono",
+    "fallback_text": [
+      "Manrope",
+      "Poppins"
+    ],
+    "fallback_numbers": [
+      "Roboto Mono"
+    ]
+  },
+  "sizes_px": {
+    "feed": {
+      "label": [
+        30,
+        34
+      ],
+      "cover_headline": [
+        84,
+        100
+      ],
+      "cover_subtitle": [
+        40,
+        44
+      ],
+      "slide_title": [
+        64,
+        76
+      ],
+      "body": [
+        40,
+        46
+      ],
+      "list_item": [
+        40,
+        44
+      ],
+      "big_number": [
+        120,
+        180
+      ],
+      "number_label": [
+        30,
+        34
+      ],
+      "table_cell": [
+        36,
+        42
+      ],
+      "table_header": [
+        28,
+        30
+      ],
+      "chart_label": [
+        28,
+        30
+      ],
+      "code": [
+        32,
+        36
+      ],
+      "source": [
+        26,
+        28
+      ],
+      "cta_headline": [
+        72,
+        88
+      ],
+      "cta_button": [
+        40,
+        44
+      ],
+      "handle": [
+        28,
+        30
+      ],
+      "risk_notice": [
+        26,
+        28
+      ],
+      "card_text": [
+        40,
+        46
+      ],
+      "card_label": [
+        30,
+        32
+      ],
+      "offer_title": [
+        56,
+        64
+      ],
+      "offer_price": [
+        80,
+        96
+      ]
+    },
+    "story": {
+      "label": [
+        34,
+        38
+      ],
+      "headline": [
+        80,
+        110
+      ],
+      "body": [
+        44,
+        52
+      ],
+      "big_number": [
+        140,
+        200
+      ],
+      "button": [
+        44,
+        48
+      ],
+      "min_text": 32
+    },
+    "reel": {
+      "hook": [
+        90,
+        110
+      ],
+      "caption_burned": [
+        64,
+        72
+      ],
+      "label": [
+        32,
+        36
+      ],
+      "big_number": [
+        140,
+        200
+      ],
+      "body": [
+        44,
+        52
+      ],
+      "end_call": [
+        72,
+        88
+      ],
+      "notice": [
+        30,
+        32
+      ],
+      "cover_headline": [
+        100,
+        120
+      ]
+    }
+  },
+  "weights": {
+    "headline": 700,
+    "title": 700,
+    "subtitle": 600,
+    "label": 600,
+    "body": 400,
+    "emphasis": 500,
+    "button": 600,
+    "number": 500,
+    "code": 400
+  },
+  "line_height": {
+    "headline": 1.05,
+    "text": 1.45,
+    "number": 1.0
+  },
+  "card": {
+    "radius": 24,
+    "border": 2,
+    "padding": [
+      48,
+      56
+    ]
+  },
+  "logo": {
+    "height": [
+      72,
+      96
+    ],
+    "variants": [
+      "white",
+      "#C9A55C"
+    ],
+    "clear_space": 0.2,
+    "position": "bottom-left"
+  },
+  "limits": {
+    "headline_lines": 3,
+    "slide_words": 45,
+    "reel_hook_words": 8,
+    "cover_words": 6
+  },
+  "forbidden": [
+    "#00FF88",
+    "#000000",
+    "light background",
+    "second accent color",
+    "third font",
+    "neon glow",
+    "gain/loss colors as decoration"
+  ],
+  "source_of_truth": "Copia de saulloalgotrader-cpu/site-saullo-algotrader: docs/instagram/GUIA_VISUAL_POSTS_REELS.md (secao 6). Se mudar la, mude aqui.",
+  "handle": "@saullo_algotrader"
+}
