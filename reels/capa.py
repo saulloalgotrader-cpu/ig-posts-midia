@@ -8,7 +8,7 @@
 #    "sub": "Como o MT5 te ajuda a descobrir",  # promessa do vídeo (opcional)
 #    "grafico": "divergencia"}                  # opcional: "divergencia" | "barras" | null
 # Regras: texto importante só entre y=330 e y=1560 (sobrevive ao corte 3:4 da grade e 4:5 do feed);
-# nada de legenda de vídeo, nada de número sem fonte; gráfico sempre com "DADOS ILUSTRATIVOS".
+# nada de legenda de vídeo, nada de número sem fonte; sem rótulo de dado fictício no gráfico (regra de 13/12/2026).
 import json, random, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 W,H=1080,1920
@@ -67,7 +67,7 @@ if g and 1540-y>=240:
         rb=random.Random(23); B=[rb.gauss(0,1) for _ in range(30)]; base=(Y0+Y1)//2; bi=max(range(30),key=lambda i:B[i])
         for i,v in enumerate(B):
             x=X0+i*28; h=v*70; d.rectangle([x,base-max(h,0),x+18,base-min(h,0)],fill=GOLD if i==bi else (110,110,110))
-    d.text((X1-270,1505),"DADOS ILUSTRATIVOS",font=JB(20,False),fill=MUTED)
+    pass  # sem aviso de dado ficticio (regra do Saullo, 13/12/2026)
 # chamada discreta embaixo, ainda dentro do corte 3:4 da grade
 f=SG(40); t="assista até o fim"; x=(W-tw(t,f)+44)/2; yb=1580
 d.polygon([(x-44,yb+10),(x-44,yb+40),(x-18,yb+25)],fill=BRAND); d.text((x,yb),t,font=f,fill=MUTED)
