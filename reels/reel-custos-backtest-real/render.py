@@ -32,10 +32,10 @@ def tw(d,t,f): return d.textlength(t,font=f)
 def fade(c,a): return tuple(int(BG0[i]+(c[i]-BG0[i])*a) for i in range(3))
 def ctext(d,text,f,y,fill,a=1): d.text(((W-tw(d,text,f))/2,y),text,font=f,fill=fade(fill,a))
 def header(d,idx):
-    d.ellipse([80,150,94,164],fill=BRAND); d.text((108,142),"@saullo_algotrader",font=JB(28,False),fill=MUTED)
-    seg=(W-160-(N-1)*8)/N
+    # zona segura: barra de progresso centrada (x 140..940), y 236..242 (sem o @, o Instagram ja mostra a conta)
+    seg=(800-(N-1)*8)/N
     for i in range(N):
-        x0=80+i*(seg+8); d.rounded_rectangle([x0,196,x0+seg,202],radius=3,fill=BRAND if i<=idx else LINE)
+        x0=140+i*(seg+8); d.rounded_rectangle([x0,236,x0+seg,242],radius=3,fill=BRAND if i<=idx else LINE)
 def scene_idx(t):
     idx=0
     for i,s in enumerate(starts):
@@ -45,12 +45,14 @@ def captions(d,t,idx):
     s=starts[idx]; dur=D[idx]; words=L[idx].split(" ")
     chunks=[" ".join(words[i:i+4]) for i in range(0,len(words),4)]
     k=min(len(chunks)-1,int(max(0,t-s)/dur*len(chunks)))
-    f=SG(52); txt=chunks[k]; w=tw(d,txt,f)
-    while w>900: f=SG(f.size-2); w=tw(d,txt,f)
-    x=(W-w)/2; y=1560
+    f=SG(56); txt=chunks[k]; w=tw(d,txt,f)
+    while w>860: f=SG(f.size-2); w=tw(d,txt,f)
+    x=540-w/2; y=1456  # zona segura: centrado em x=540, pilula em y 1442..1534
     d.rounded_rectangle([x-28,y-14,x+w+28,y+78],radius=20,fill=(0,0,0,170)); d.text((x,y),txt,font=f,fill=TEXT)
 CUR=[None]; _CC={}
 from PIL import ImageFilter
+import sys; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
+from zona_segura import zona_segura
 def _rr(w,h,r): m=Image.new("L",(w,h),0); ImageDraw.Draw(m).rounded_rectangle([0,0,w-1,h-1],radius=r,fill=255); return m
 def _card(w,h,variant):
     k=(w,h,variant)
@@ -305,17 +307,16 @@ D_cur=1
 def frame(t):
     global D_cur
     idx=scene_idx(t); lt=t-starts[idx]; p=lt/D[idx]; D_cur=D[idx]
-    im=FX.aplicar(BG,t); CUR[0]=im; d=ImageDraw.Draw(im,"RGBA")
-    header(d,idx); a=ease(lt/0.5)
-    if idx==0: scene0(d,lt,a)
-    elif idx==1: scene1(d,lt,p,a)
-    elif idx==2: scene2(d,lt,p,a)
-    elif idx==3: scene3(d,lt,p,a)
-    elif idx==4: scene4(d,lt,p,a)
-    elif idx==5: scene5(d,lt,p,a)
-    else: scene6(d,lt,a)
-    captions(d,t,idx)
-    return im
+    a=ease(lt/0.5)
+    def cena(d):
+        if idx==0: scene0(d,lt,a)
+        elif idx==1: scene1(d,lt,p,a)
+        elif idx==2: scene2(d,lt,p,a)
+        elif idx==3: scene3(d,lt,p,a)
+        elif idx==4: scene4(d,lt,p,a)
+        elif idx==5: scene5(d,lt,p,a)
+        else: scene6(d,lt,a)
+    return zona_segura(lambda: FX.aplicar(BG,t),cena,header,captions,CUR,t,idx)
 if PREVIEW:
     os.makedirs("previa",exist_ok=True)
     for i in range(N): frame(starts[i]+D[i]*0.9).save(f"previa/c{i}.png")

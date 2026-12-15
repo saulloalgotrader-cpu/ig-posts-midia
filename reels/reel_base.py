@@ -31,10 +31,10 @@ def tw(d,t,f): return d.textlength(t,font=f)
 def fade(c,a): return tuple(int(BG0[i]+(c[i]-BG0[i])*a) for i in range(3))
 def ctext(d,text,f,y,fill,a=1): d.text(((W-tw(d,text,f))/2,y),text,font=f,fill=fade(fill,a))
 def header(d,idx):
-    d.ellipse([80,150,94,164],fill=BRAND); d.text((108,142),"@saullo_algotrader",font=JB(28,False),fill=MUTED)
-    seg=(W-160-(N-1)*8)/N
+    # zona segura: barra de progresso centrada (x 140..940), y 236..242 (sem o @, o Instagram ja mostra a conta)
+    seg=(800-(N-1)*8)/N
     for i in range(N):
-        x0=80+i*(seg+8); d.rounded_rectangle([x0,196,x0+seg,202],radius=3,fill=BRAND if i<=idx else LINE)
+        x0=140+i*(seg+8); d.rounded_rectangle([x0,236,x0+seg,242],radius=3,fill=BRAND if i<=idx else LINE)
 def scene_idx(t):
     idx=0
     for i,s in enumerate(starts):
@@ -44,9 +44,9 @@ def captions(d,t,idx):
     s=starts[idx]; dur=D[idx]; words=L[idx].split(" ")
     chunks=[" ".join(words[i:i+4]) for i in range(0,len(words),4)]
     k=min(len(chunks)-1,int(max(0,t-s)/dur*len(chunks)))
-    f=SG(52); txt=chunks[k]; w=tw(d,txt,f)
-    while w>900: f=SG(f.size-2); w=tw(d,txt,f)
-    x=(W-w)/2; y=1560
+    f=SG(56); txt=chunks[k]; w=tw(d,txt,f)
+    while w>860: f=SG(f.size-2); w=tw(d,txt,f)
+    x=540-w/2; y=1456  # zona segura: centrado em x=540, pilula em y 1442..1534
     d.rounded_rectangle([x-28,y-14,x+w+28,y+78],radius=20,fill=(0,0,0,170)); d.text((x,y),txt,font=f,fill=TEXT)
 CUR=[None]; _CC={}
 from PIL import ImageFilter

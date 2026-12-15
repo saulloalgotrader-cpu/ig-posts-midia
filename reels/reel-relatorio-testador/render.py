@@ -4,6 +4,7 @@ import reel_base as B
 from reel_base import *
 from reel_run import run
 from fundo_animado import FundoAnimado
+from zona_segura import zona_segura
 FX=FundoAnimado(W,H,TOTAL+2)
 FONTE="Fonte: backtest real no MT5 · robô MT5 · USDJPY H1 · OHLC 1 min · 01/01/2025 a 30/11/2026"
 RP=dict(lucro=207.75,pf=1.2191,dd=139.85,ddp=1.40,rf=1.49,ops=84,ganhas=37,perdidas=47,gp=1155.99,gl=948.24)
@@ -63,12 +64,12 @@ def sceneC(d,lt,a):
         ctext(d,tx,f,1330+i*30,(130,130,130),a)
 def frame(t):
     idx=scene_idx(t); lt=t-starts[idx]; p=lt/D[idx]
-    im=FX.aplicar(BG,t); CUR[0]=im; d=ImageDraw.Draw(im,"RGBA")
-    header(d,idx); a=ease(lt/0.5)
-    if idx==0: sceneA(d,lt,a)
-    elif idx<=4: sceneS(d,t)
-    elif idx==5: sceneO(d,lt,p,a)
-    else: sceneC(d,lt,a)
-    captions(d,t,idx); return im
+    a=ease(lt/0.5)
+    def cena(d):
+        if idx==0: sceneA(d,lt,a)
+        elif idx<=4: sceneS(d,t)
+        elif idx==5: sceneO(d,lt,p,a)
+        else: sceneC(d,lt,a)
+    return zona_segura(lambda: FX.aplicar(BG,t),cena,header,captions,CUR,t,idx)
 def evs(snd): return [(starts[i]+0.15,"chime",0.28) for i in range(1,5)]+[(starts[5]+0.5,"impact",0.35),(starts[6]+0.8,"success",0.30)]
 if __name__=="__main__": run(B,frame,evs,"reel_relatorio.mp4")

@@ -4,6 +4,7 @@ import reel_base as B
 from reel_base import *
 from reel_run import run
 from fundo_animado import FundoAnimado
+from zona_segura import zona_segura
 FX=FundoAnimado(W,H,TOTAL+2)
 ST=[("clip","Briefing","Entrada, saída, risco e horários."),
     ("file","Especificação escrita","Cada condição e parâmetro, confirmados por você."),
@@ -53,11 +54,11 @@ def sceneC(d,lt,a):
         ctext(d,tx,f,1330+i*30,(130,130,130),a)
 def frame(t):
     idx=scene_idx(t); lt=t-starts[idx]
-    im=FX.aplicar(BG,t); CUR[0]=im; d=ImageDraw.Draw(im,"RGBA")
-    header(d,idx); a=ease(lt/0.5)
-    if idx==0: sceneA(d,lt,a)
-    elif idx<=5: sceneS(d,t,idx)
-    else: sceneC(d,lt,a)
-    captions(d,t,idx); return im
+    a=ease(lt/0.5)
+    def cena(d):
+        if idx==0: sceneA(d,lt,a)
+        elif idx<=5: sceneS(d,t,idx)
+        else: sceneC(d,lt,a)
+    return zona_segura(lambda: FX.aplicar(BG,t),cena,header,captions,CUR,t,idx)
 def evs(snd): return [(starts[i]+0.15,"chime",0.28) for i in range(1,6)]+[(starts[6]+0.8,"success",0.30)]
 if __name__=="__main__": run(B,frame,evs,"reel_robo.mp4")
