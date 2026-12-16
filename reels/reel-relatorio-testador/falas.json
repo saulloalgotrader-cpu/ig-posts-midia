@@ -1,0 +1,11 @@
+{
+ "lines": [
+  "O backtest terminou e você olha só o lucro? Isso engana. Esses são os quatro números do relatório do MT5 que eu olho primeiro.",
+  "Primeiro, o lucro líquido, o resultado final do teste. Confira se o teste incluiu os custos reais, porque sem eles esse número engana.",
+  "O fator de lucro é o ganho total dividido pela perda total. Acima de um, o robô ganhou mais do que perdeu, e quanto mais perto de um, menor a margem para qualquer custo extra.",
+  "O rebaixamento máximo é a maior queda entre um topo e o fundo seguinte. Mostra quanto você precisaria aguentar na prática.",
+  "E o fator de recuperação é o lucro líquido dividido pelo rebaixamento máximo. Mostra quanto o robô recuperou em relação à pior queda.",
+  "Olhe também o número de operações, porque poucas operações deixam qualquer resultado pouco confiável. E sempre que possível, use a modelagem OHLC por minuto: ela é rápida e permite testar históricos grandes, com mais operações e uma análise mais confiável.",
+  "Quer aprender a testar do jeito certo? O curso Guia Backtest está no link da bio. Salva esse vídeo."
+ ]
+}

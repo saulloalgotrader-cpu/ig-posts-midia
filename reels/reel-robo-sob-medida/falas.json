@@ -1,0 +1,11 @@
+{
+ "lines": [
+  "Quer um robô de trading, mas não sabe como funciona o processo? Eu mostro as cinco etapas, do briefing até a entrega.",
+  "Primeiro, o briefing. Você me conta a regra do jeito que usa no gráfico: quando entra, quando sai, quanto arrisca e em quais horários opera. Sem regra clara, não existe robô.",
+  "Depois, eu transformo isso em uma especificação escrita, com cada condição e cada parâmetro. Você confere e confirma antes de eu programar, e isso evita surpresa no final.",
+  "Na programação em MQL5, eu coloco travas de risco, filtro de horário e, se você quiser, filtro de notícia. E sempre que possível desenvolvo o robô para a modelagem OHLC por minuto, que decide uma vez por abertura de candle. É a única rápida o bastante para otimizar em históricos grandes.",
+  "Nos testes, rodo o backtest com custos reais e depois a conta demo, para ver o robô funcionando ao vivo. As outras modelagens são muito lentas e, quando o robô já funciona em OHLC por minuto, quase não mudam o resultado. Só uso ticks reais se o robô precisar operar a qualquer momento.",
+  "Por fim, você recebe o robô compilado, com os parâmetros explicados.",
+  "Salva esse vídeo. Se você tem uma estratégia para automatizar, me chama no Telegram: arroba Saullo Algotrader."
+ ]
+}

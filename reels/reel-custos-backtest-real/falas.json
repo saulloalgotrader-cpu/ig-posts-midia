@@ -1,0 +1,11 @@
+{
+ "linhas_com_tags": [
+  "[excited] O robô lucrou no backtest e perdeu na conta real? Quase nunca é azar. Geralmente são quatro diferenças, e eu mostro agora.",
+  "Primeira: o custo. No backtest, o spread muitas vezes é fixo. Na conta real, ele abre na hora da notícia e come parte do ganho de cada operação. Some comissão e swap, e um robô que ganhava dez pontos por trade pode ficar com quatro.",
+  "Segunda: o slippage. A ordem a mercado não sai no preço que você viu, principalmente com o mercado rápido. Com stop é igual. Uma diferença pequena, repetida em centenas de operações, vira um resultado bem diferente.",
+  "Terceira: a qualidade do teste. A modelagem OHLC por minuto é rápida e confiável para robôs que executam e gerenciam operações na abertura dos candles. Mas não é recomendada para robôs que operam em qualquer momento do mercado. Para esses, use backtest com ticks reais, porque existem movimentos dentro do candle que o OHLC por minuto não simula.",
+  "Quarta: ajuste demais ao passado. Se você otimizou até o gráfico ficar lindo, o robô decorou o histórico. Teste fora da amostra.",
+  "[confident] O caminho: teste com custos reais, olhe o resultado líquido e valide em conta demo antes de arriscar dinheiro.",
+  "[warmly] Salva esse vídeo. E se quer um robô testado do jeito certo, feito sob medida, me chama no Telegram: arroba Saullo Algotrader."
+ ]
+}
